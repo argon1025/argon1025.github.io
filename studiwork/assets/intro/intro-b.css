@@ -1,0 +1,103 @@
+/* intro-b: 시안 B "키워드 컷" 전용. 모든 규칙은 html[data-intro="b"] 아래로 한정 */
+
+/* 인트로 동안 진짜 타이틀 글자를 숨긴다(배치는 그대로라 위치를 잴 수 있다).
+   착지 순간 done()이 is-intro를 떼면 같은 프레임에 드러난다. 인라인 스타일을 남기지 않고,
+   메인의 안전 장치가 done()만 불러도 풀린다. */
+html[data-intro="b"].is-intro .hero-title .ch { visibility: hidden; }
+
+html[data-intro="b"] .ib {
+  --ib-name-w: .46;           /* 가운데 STUDIWORK 폭 (화면 폭 비율) */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--fg);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 셋째 박자(개발) 한 번만 켜지는 포인트색 바탕 */
+html[data-intro="b"] .ib-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+}
+
+/* 단어 무대: 단어가 정확히 화면 가운데, 캡션은 그 위에 붙는다 */
+html[data-intro="b"] .ib-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--pad);
+}
+html[data-intro="b"] .ib-block { position: relative; }
+
+/* 마스크 줄: 단어·캡션을 한 칸에 겹쳐 두고 위아래로 넘긴다 */
+html[data-intro="b"] .ib-cap,
+html[data-intro="b"] .ib-line {
+  display: grid;
+  overflow: hidden;
+}
+html[data-intro="b"] .ib-cap > *,
+html[data-intro="b"] .ib-line > * {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+
+html[data-intro="b"] .ib-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: clamp(6px, .9vw, 14px);
+  padding: 2px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+html[data-intro="b"] .ib-line {
+  padding: .1em .06em;
+  font-family: var(--sans);
+  font-size: min(22vw, 34vh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+html[data-intro="b"] .ib-w { display: block; }
+html[data-intro="b"] .ib-w.is-hit,
+html[data-intro="b"] .ib-c.is-hit { color: #0c0c0c; }
+
+/* STUDIWORK: 히어로 타이틀(.fit-in)과 같은 짜임. 글자 크기는 JS가 타이틀과 똑같이 맞추고
+   transform(원점 왼쪽 위)으로 가운데 작은 크기 ↔ 타이틀 자리를 오간다.
+   clip-path는 아래쪽만 잘라 글자가 밑에서 올라오게 하고, 상자 크기에는 영향이 없다. */
+html[data-intro="b"] .ib-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 100px;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  -webkit-clip-path: inset(-50% -10% 0 -10%);
+  clip-path: inset(-50% -10% 0 -10%);
+}
+html[data-intro="b"] .ib-l { display: inline-block; }
+
+@media (max-width: 768px) {
+  html[data-intro="b"] .ib { --ib-name-w: .66; }
+  html[data-intro="b"] .ib-line { font-size: 27vw; }
+  html[data-intro="b"] .ib-cap { font-size: 11px; }
+}

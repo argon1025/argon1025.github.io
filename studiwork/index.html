@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko" data-hero="b" data-intro="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIWORK</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.css">
+<link rel="stylesheet" href="assets/detail.css">
+<link rel="stylesheet" href="assets/hero/hero-b.css">
+<link rel="stylesheet" href="assets/intro/intro-b.css">
+<script>
+(function () {
+  var root = document.documentElement;
+  var skip = /[?&]nointro\b/.test(location.search) || /(?:^#|&)nointro\b/.test(location.hash) ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (skip) return;
+  root.classList.add('is-intro');
+  setTimeout(function () { if (!window.__introStarted) root.classList.remove('is-intro'); }, 4000);
+})();
+</script>
+<style>
+:root {
+  --bg: #0c0c0c;
+  --fg: #f2f2f2;
+  --mute: #8a8a8a;
+  --line: rgba(242, 242, 242, .16);
+  --accent: #d7ff3f;
+  --pad: clamp(20px, 2.8vw, 44px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--accent); color: #0c0c0c; }
+
+.label { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.fit { display: block; white-space: nowrap; overflow: hidden; }
+.fit-in { display: inline-block; vertical-align: top; }
+.ch { display: inline-block; will-change: transform; }
+
+.sec-head {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  min-height: 60px;
+  border-top: 1px solid var(--line);
+}
+.sec-head > :first-child { color: var(--fg); }
+.sec-head > :last-child { text-align: right; }
+
+/* intro: 컨테이너만 두고 내용은 assets/intro/intro-b.js(키워드 컷)가 채운다 */
+.intro { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
+html.is-intro .intro { display: block; }
+
+.av { position: absolute; left: 4%; bottom: 0; width: 92%; height: 92%; }
+.av img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+
+/* hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad) var(--pad);
+  overflow: hidden;
+}
+.hero-top {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  min-height: 60px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-top > :last-child { text-align: right; }
+.brand { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+.hero-mid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-content: start;
+  padding-top: clamp(18px, 2vw, 30px);
+}
+.hero-mid > .label { grid-column: 3; padding-top: 12px; }
+.hero-nav { grid-column: 4; }
+.hero-nav a {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  transition: padding-left .4s cubic-bezier(.2, .7, .1, 1);
+}
+.hero-nav a:first-child { border-top: 1px solid var(--line); }
+.hero-nav a:hover { padding-left: 10px; }
+.hero-nav .num { font-size: 11px; color: var(--mute); }
+.hero-title {
+  font-size: 14vw;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -0.04em;
+  padding: .02em 0;
+  will-change: transform, filter;
+}
+.hero-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+  margin-top: clamp(14px, 1.6vw, 24px);
+  padding-top: clamp(14px, 1.6vw, 24px);
+  border-top: 1px solid var(--line);
+}
+.hero-lede { grid-column: span 2; font-size: clamp(18px, 1.9vw, 28px); font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+.hero-side { grid-column: span 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.chip-face { position: relative; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #111; overflow: hidden; }
+.chip-face img { position: absolute; left: 4%; bottom: 0; width: 92%; height: 92%; object-fit: contain; object-position: 50% 100%; }
+.scroll-hint { display: inline-flex; align-items: center; gap: 12px; }
+.scroll-hint i { position: relative; width: 1px; height: 44px; background: var(--line); overflow: hidden; }
+.scroll-hint i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--accent);
+  animation: hint 1.8s cubic-bezier(.6, 0, .2, 1) infinite;
+}
+@keyframes hint { from { transform: translateY(-100%); } to { transform: translateY(250%); } }
+
+/* about */
+.about {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad) var(--pad);
+  background: var(--bg);
+}
+.about-line {
+  display: grid;
+  margin: auto 0;
+  padding: clamp(40px, 6vw, 80px) 0;
+  font-size: clamp(28px, min(8.2vw, calc((100vw - var(--pad) * 2) / var(--chars, 11))), 150px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+}
+.about-line > span { display: block; }
+.about-b { margin-top: .5em; }
+.about-line.is-anim .about-a, .about-line.is-anim .about-b { grid-area: 1 / 1; margin: 0; }
+.about-line em { font-style: normal; color: var(--accent); }
+.about-line.is-anim em { color: inherit; }
+.about-line .w { display: inline-block; white-space: nowrap; }
+.about-line .c { display: inline-block; will-change: transform, opacity; }
+.caps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-top: 18px; }
+.caps-rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.cap { display: flex; flex-direction: column; gap: 6px; }
+.cap strong { font-size: clamp(34px, 5.2vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.cap strong i { font-style: normal; font-size: .5em; font-weight: 500; color: var(--mute); margin-left: .06em; }
+
+/* work */
+.work { position: relative; padding-bottom: clamp(72px, 10vw, 140px); background: var(--bg); }
+.work-head { margin: 0 var(--pad); }
+.work-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 88px) var(--gap);
+  padding: clamp(20px, 3vw, 44px) var(--pad) 0;
+}
+.card { min-width: 0; display: flex; flex-direction: column; }
+.card--feature, .track-div { grid-column: 1 / -1; }
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.card-no { font-size: 12px; transition: color .4s ease; }
+.card-no i { font-style: normal; color: var(--mute); }
+.card-note { margin: 10px 0 16px; font-size: 12px; line-height: 1.6; color: var(--mute); }
+.card-media { width: 100%; aspect-ratio: 16 / 9; background: var(--c, #151515); outline: 1px solid rgba(242, 242, 242, .07); outline-offset: -1px; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-media[role="button"] { position: relative; overflow: hidden; cursor: pointer; }
+.card-media[role="button"] img { transition: transform .9s cubic-bezier(.2, .7, .1, 1); }
+.card-media[role="button"]:hover img, .card-media[role="button"]:focus-visible img { transform: scale(1.035); }
+.card-media[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-view {
+  position: absolute;
+  right: clamp(10px, 1.2vw, 18px);
+  bottom: clamp(10px, 1.2vw, 18px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0c0c0c;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.2, .7, .1, 1);
+  pointer-events: none;
+}
+.card-media:hover .card-view, .card-media:focus-visible .card-view { opacity: 1; transform: none; }
+@media (hover: none) { .card-view { opacity: 1; transform: none; } }
+.card-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: 14px; }
+.card-title { font-size: clamp(20px, 1.7vw, 26px); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; transition: color .4s ease; }
+.card-sub { margin-top: 2px; font-size: 14px; color: var(--mute); }
+.card-period { padding-top: 6px; font-size: 12px; color: var(--mute); white-space: nowrap; }
+.card--feature .card-meta { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 0 var(--gap); }
+.card--feature .card-title { font-size: clamp(26px, 2.6vw, 38px); }
+.card--feature .card-note { margin: 6px 0 0; }
+.track-div { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+.work-hud { display: none; }
+
+.work.is-h {
+  --head-h: 60px;
+  --hud-h: clamp(112px, 15.5vh, 150px);
+  --top-h: 40px;
+  --meta-h: 88px;
+  --feat-h: max(200px, calc(100vh - var(--head-h) - var(--hud-h) - var(--top-h) - var(--meta-h) - 24px));
+  --item-h: calc(var(--feat-h) * .64);
+  --card-gap: clamp(40px, 5vw, 88px);
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.work.is-h .work-head { flex: none; height: var(--head-h); }
+.work.is-h .work-stage { flex: 1; min-height: 0; display: flex; align-items: center; }
+.work.is-h .work-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  height: calc(var(--top-h) + var(--feat-h) + var(--meta-h));
+  gap: 0 var(--card-gap);
+  padding: 0 12vw 0 var(--pad);
+  will-change: transform;
+}
+.work.is-h .card { flex: none; width: calc(var(--item-h) * 16 / 9); }
+.work.is-h .card--feature { width: calc(var(--feat-h) * 16 / 9); }
+.work.is-h .card-top { flex: none; height: var(--top-h); padding-top: 0; align-items: center; }
+.work.is-h .card-note { margin: 2px 0 0; }
+.work.is-h .card-media { flex: none; margin-top: auto; opacity: .42; transition: opacity .5s ease; will-change: transform; }
+.work.is-h .card.is-active .card-media { opacity: 1; }
+.work.is-h .card-meta { flex: none; height: var(--meta-h); }
+.work.is-h .card-title { color: var(--mute); }
+.work.is-h .card.is-active .card-title { color: var(--fg); }
+.work.is-h .card.is-active .card-no { color: var(--accent); }
+.work.is-h .track-div {
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  width: clamp(48px, 4.4vw, 72px);
+  padding: 0 0 var(--meta-h) 14px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+.work.is-h .track-div span { writing-mode: vertical-rl; }
+.work.is-h .work-hud {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(220px, 30vw) 1fr;
+  align-items: end;
+  gap: 0 clamp(24px, 3vw, 48px);
+  height: var(--hud-h);
+  padding: 0 var(--pad) 20px;
+}
+.hud-count { display: flex; align-items: flex-end; gap: 12px; }
+.hud-window {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-size: calc(var(--hud-h) * .8);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.hud-reel { display: block; will-change: transform; }
+.hud-reel span { display: block; height: 1em; }
+.hud-total { padding-bottom: 1.1em; font-size: 12px; color: var(--mute); white-space: nowrap; }
+.hud-info { min-width: 0; padding-bottom: 14px; }
+.hud-now { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: 14px; white-space: nowrap; }
+.hud-title { font-weight: 600; }
+.hud-sub { color: var(--mute); }
+.hud-bar { position: relative; height: 1px; background: var(--line); }
+.hud-bar i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform-origin: 0 50%; }
+.hud-hint { justify-self: end; padding-bottom: 10px; }
+@media (max-height: 620px) {
+  .work.is-h .card-note { display: none; }
+}
+@media (max-height: 640px) and (min-width: 769px) {
+  .hero-mid > * { display: none; }
+}
+
+/* team */
+.team { position: relative; padding: clamp(80px, 12vw, 180px) var(--pad) clamp(72px, 10vw, 150px); background: var(--bg); }
+.team-list { margin-top: clamp(20px, 3vw, 44px); border-bottom: 1px solid var(--line); }
+.member {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(40px, 8.5vw) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--gap);
+  padding: clamp(12px, 1.6vw, 26px) 0;
+}
+.member-line { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.member-no { align-self: start; padding-top: .9em; font-size: 12px; color: var(--mute); }
+.member-name { overflow: hidden; padding-bottom: .06em; font-size: clamp(64px, 13vw, 210px); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; }
+.member-name-in { display: block; will-change: transform; }
+.member-role { justify-self: end; font-size: clamp(13px, 1.15vw, 18px); font-weight: 500; color: var(--mute); white-space: nowrap; }
+.member-face { position: relative; width: clamp(64px, 10vw, 150px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #111; overflow: hidden; }
+
+/* contact */
+.contact { position: relative; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.contact .sec-head { margin: 0 var(--pad); }
+.marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(12px, 1.4vw, 22px) 0; }
+.marquee-in { display: flex; width: max-content; will-change: transform; }
+.marquee-set { display: flex; flex: none; }
+.marquee-set span {
+  flex: none;
+  padding-right: .45em;
+  font-size: clamp(26px, 4.4vw, 68px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--mute);
+}
+.marquee-set b { font-weight: 800; color: var(--fg); }
+.cta-link { display: block; margin: auto var(--pad); padding: clamp(32px, 5vw, 72px) 0; }
+.cta { font-size: 11.5vw; font-weight: 800; line-height: 1.16; letter-spacing: -0.05em; }
+.cta .c { display: inline-block; will-change: transform; }
+.cta-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(14px, 1.8vw, 26px);
+  padding-top: clamp(14px, 1.8vw, 26px);
+  border-top: 1px solid var(--line);
+}
+.cta-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .7s cubic-bezier(.2, .7, .1, 1);
+}
+.cta-link:hover .cta-row::after { transform: scaleX(1); }
+.cta-go {
+  width: clamp(52px, 5.2vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0c0c0c;
+  display: grid;
+  place-items: center;
+  transition: transform .5s cubic-bezier(.2, .7, .1, 1);
+}
+.cta-link:hover .cta-go { transform: rotate(45deg); }
+.cta-go svg { width: 42%; height: 42%; }
+.cta-sub { display: flex; flex-direction: column; gap: 6px; }
+.cta-mail { font-size: clamp(14px, 1.3vw, 20px); font-weight: 500; letter-spacing: -0.01em; }
+.foot-mail { font-size: 12px; color: var(--mute); transition: color .3s ease; }
+.foot-mail:hover { color: var(--fg); }
+.foot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  margin: 0 var(--pad);
+  padding: 18px 0 var(--pad);
+  border-top: 1px solid var(--line);
+}
+.foot > :last-child { text-align: right; }
+
+@media (max-width: 768px) {
+  .sec-head, .hero-top, .foot { grid-template-columns: 1fr 1fr; row-gap: 6px; padding-top: 14px; padding-bottom: 14px; }
+  .sec-head > :nth-child(even), .hero-top > :nth-child(even), .foot > :nth-child(even) { text-align: right; }
+  .sec-head > :nth-child(3), .hero-top > :nth-child(3), .foot > :nth-child(3) { text-align: left; }
+  .hero-mid { grid-template-columns: 1fr; }
+  .hero-mid > .label, .hero-nav { grid-column: auto; }
+  .hero-bottom { grid-template-columns: 1fr; gap: 16px; }
+  .hero-lede, .hero-side { grid-column: auto; }
+  .hero-side { flex-wrap: wrap; }
+  .scroll-hint i { height: 28px; }
+  .caps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .caps > .label { grid-column: 1 / -1; }
+  .work-track { grid-template-columns: 1fr; }
+  .card--feature .card-meta { grid-template-columns: minmax(0, 1fr) auto; }
+  .card--feature .card-note { grid-column: 1 / -1; grid-row: 2; }
+  .member { grid-template-columns: 28px minmax(0, 1fr) auto; row-gap: 0; }
+  .member-role { grid-column: 2; grid-row: 2; justify-self: start; margin-top: -2px; font-size: 13px; }
+  .member-face { grid-column: 3; grid-row: 1 / span 2; }
+  .member-name { font-size: 17vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-top" data-hero-in>
+      <span class="brand">STUDIWORK</span>
+      <span class="label">TEAM PORTFOLIO</span>
+      <span class="label">WISHKET PARTNER · TEAM</span>
+      <span class="label num">2026</span>
+    </div>
+    <div class="hero-mid" data-hero-in>
+      <span class="label">Index</span>
+      <nav class="hero-nav" aria-label="목차">
+        <a href="#about"><span class="num">01</span><span>소개</span><span class="label">About</span></a>
+        <a href="#work"><span class="num">02</span><span>작업</span><span class="label">Work</span></a>
+        <a href="#team"><span class="num">03</span><span>팀</span><span class="label">Team</span></a>
+        <a href="#contact"><span class="num">04</span><span>문의</span><span class="label">Contact</span></a>
+      </nav>
+    </div>
+    <h1 class="hero-title fit" aria-label="STUDIWORK"><span class="fit-in" aria-hidden="true"><span class="ch">S</span><span class="ch">T</span><span class="ch">U</span><span class="ch">D</span><span class="ch">I</span><span class="ch">W</span><span class="ch">O</span><span class="ch">R</span><span class="ch">K</span></span></h1>
+    <div class="hero-bottom">
+      <p class="hero-lede" data-hero-in>현업 기획·디자인·개발, 토탈 IT 에이전시.</p>
+      <div class="hero-side">
+        <ul class="chips" data-hero-in>
+          <li class="chip"><span class="chip-face"><span class="av" data-sw-avatar="bruce" data-sw-stroke="8"><img src="assets/team/bruce.svg" alt=""></span></span>Bruce</li>
+          <li class="chip"><span class="chip-face"><span class="av" data-sw-avatar="jenny" data-sw-stroke="8"><img src="assets/team/jenny.svg" alt=""></span></span>Jenny</li>
+          <li class="chip"><span class="chip-face"><span class="av" data-sw-avatar="neo" data-sw-stroke="8"><img src="assets/team/neo.svg" alt=""></span></span>Neo</li>
+        </ul>
+        <a class="scroll-hint" href="#about" data-hero-in><span class="label">Scroll</span><i></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="sec-head">
+      <span class="label"><span class="num">01</span> — About</span>
+      <span class="label">소개</span>
+      <span class="label">TEAM PORTFOLIO</span>
+      <span class="label">WISHKET PARTNER · TEAM</span>
+    </div>
+    <h2 class="about-line" id="aboutLine"><span class="about-a" id="aboutA">급조된 프리랜서 팀이 아닙니다.<br>실무에서 이미 손발 맞춘 멤버들이</span><span class="about-b" id="aboutB">보여주기식 결과물이 아닌,<br>지속적으로 <em>운영할 수 있는 프로덕트</em>를 만듭니다.</span></h2>
+    <ul class="caps">
+      <li class="caps-rule" aria-hidden="true"></li>
+      <li class="label">Capability</li>
+      <li class="cap"><span class="label">Backend</span><strong>23<i>y</i></strong></li>
+      <li class="cap"><span class="label">Product Design</span><strong>8<i>y</i></strong></li>
+      <li class="cap"><span class="label">Full-stack</span><strong>5<i>y</i></strong></li>
+    </ul>
+  </section>
+
+  <section class="work" id="work">
+    <div class="sec-head work-head">
+      <span class="label"><span class="num">02</span> — Work</span>
+      <span class="label">대표작 + 작업</span>
+      <span class="label">Featured 01 · Works 02 — 09</span>
+      <span class="label"><span class="num">09</span> Projects</span>
+    </div>
+    <div class="work-stage">
+      <div class="work-track" id="track">
+
+        <article class="card card--feature" style="--c:#151515">
+          <header class="card-top"><span class="card-no num">01 <i>/ 09</i></span><span class="label">Featured Work · 대표작</span><span class="label">Web</span></header>
+          <div class="card-media"><img src="assets/projects/01-pindirect.jpg" width="1600" height="900" alt="핀다이렉트 서비스 리뉴얼 런칭"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">핀다이렉트</h3><p class="card-sub">서비스 리뉴얼 런칭</p></div>
+            <p class="card-note">STAGEFIVE a kakao company<br>디자인 80% · UX/UI · 디자인 시스템 · 개발</p>
+            <span class="card-period num">2022.02 – 2022.08</span>
+          </footer>
+        </article>
+
+        <div class="track-div"><span class="label">Works · 작업</span><span class="label num">02 — 09</span></div>
+
+        <article class="card" style="--c:#6d99ff">
+          <header class="card-top"><span class="card-no num">02 <i>/ 09</i></span><span class="label">Android · iOS</span></header>
+          <p class="card-note">STAGEFIVE a kakao company<br>디자인 90% · UX/UI · 프로토타이핑</p>
+          <div class="card-media"><img src="assets/projects/02-kiwiplay.jpg" width="1600" height="900" alt="키위플레이+ 앱 사용성 개선"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">키위플레이+</h3><p class="card-sub">앱 사용성 개선</p></div>
+            <span class="card-period num">2021.08 – 2022.02</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#925ef0">
+          <header class="card-top"><span class="card-no num">03 <i>/ 09</i></span><span class="label">Android</span></header>
+          <p class="card-note">Freelancer<br>서비스 기획 90% · UI 디자인 100%</p>
+          <div class="card-media"><img src="assets/projects/03-kt-senior.jpg" width="1600" height="900" alt="KT 맘편안폰3 시니어앱 사용성 개선"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">KT 맘편안폰3</h3><p class="card-sub">시니어앱 사용성 개선</p></div>
+            <span class="card-period num">2024.03 – 2024.08</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#210f08">
+          <header class="card-top"><span class="card-no num">04 <i>/ 09</i></span><span class="label">Android · iOS</span></header>
+          <p class="card-note">IDID / Hi-Lite Records<br>UX/UI 디자인 90%</p>
+          <div class="card-media"><img src="assets/projects/04-kiinrap.jpg" width="1600" height="900" alt="KIINRAP 랩 배틀 SNS"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">KIINRAP</h3><p class="card-sub">랩 배틀 SNS</p></div>
+            <span class="card-period num">2020.09 – 2020.11</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#4c3f20">
+          <header class="card-top"><span class="card-no num">05 <i>/ 09</i></span><span class="label">Web</span></header>
+          <p class="card-note">KIWIPLUS a kakao company<br>대시보드 UX/UI 100%</p>
+          <div class="card-media"><img src="assets/projects/05-kiwi-dashboard.jpg" width="1600" height="900" alt="키위 대시보드 서비스 관제 웹"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">키위 대시보드</h3><p class="card-sub">서비스 관제 웹</p></div>
+            <span class="card-period num">2019.01 – 2019.05</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#35dcd2">
+          <header class="card-top"><span class="card-no num">06 <i>/ 09</i></span><span class="label">Android · iOS · Web</span></header>
+          <p class="card-note">KIWIPLUS a kakao company<br>웹·앱 UX/UI 디자인 100%</p>
+          <div class="card-media"><img src="assets/projects/06-little-friends.jpg" width="1600" height="900" alt="리틀프렌즈 안심알리미"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">리틀프렌즈</h3><p class="card-sub">안심알리미</p></div>
+            <span class="card-period num">2020.03 – 2020.06</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#2a2a2a">
+          <header class="card-top"><span class="card-no num">07 <i>/ 09</i></span><span class="label">Brand · App Icon</span></header>
+          <p class="card-note">리브랜딩 제안<br>브랜드 진단 · 네이밍 · 비주얼 아이덴티티</p>
+          <div class="card-media"><img src="assets/projects/07-moji.jpg" width="1600" height="900" alt="모지 MOJI 통신 플랫폼 브랜딩"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">모지 MOJI</h3><p class="card-sub">통신 플랫폼 브랜딩</p></div>
+            <span class="card-period num">2026</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#003eff">
+          <header class="card-top"><span class="card-no num">08 <i>/ 09</i></span><span class="label">Brand · App Icon</span></header>
+          <p class="card-note">리브랜딩 제안<br>브랜드 진단 · 네이밍 · 비주얼 아이덴티티</p>
+          <div class="card-media"><img src="assets/projects/08-hubl.jpg" width="1600" height="900" alt="허블 HUBL 통신 플랫폼 리브랜딩"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">허블 HUBL</h3><p class="card-sub">통신 플랫폼 리브랜딩</p></div>
+            <span class="card-period num">2026</span>
+          </footer>
+        </article>
+
+        <article class="card" style="--c:#151515">
+          <header class="card-top"><span class="card-no num">09 <i>/ 09</i></span><span class="label">iOS · Android</span></header>
+          <p class="card-note">브랜딩 · 앱 UI/UX<br>UX 리서치 · 브랜딩 · UI 디자인 · 디자인 시스템</p>
+          <div class="card-media"><img src="assets/projects/09-avocado.jpg" width="1600" height="900" alt="아보카도 단어장 앱 브랜딩·UI"></div>
+          <footer class="card-meta">
+            <div><h3 class="card-title">아보카도</h3><p class="card-sub">단어장 앱 브랜딩·UI</p></div>
+            <span class="card-period num">2026</span>
+          </footer>
+        </article>
+
+      </div>
+    </div>
+    <div class="work-hud" aria-hidden="true">
+      <div class="hud-count">
+        <span class="hud-window"><span class="hud-reel" id="hudReel"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span></span></span>
+        <span class="hud-total num">/ 09</span>
+      </div>
+      <div class="hud-info">
+        <p class="hud-now"><span class="hud-title" id="hudTitle">핀다이렉트</span><span class="hud-sub" id="hudSub">서비스 리뉴얼 런칭</span></p>
+        <div class="hud-bar"><i id="hudBar"></i></div>
+      </div>
+      <span class="hud-hint label">Scroll →</span>
+    </div>
+  </section>
+
+  <section class="team" id="team">
+    <div class="sec-head">
+      <span class="label"><span class="num">03</span> — Team</span>
+      <span class="label">팀</span>
+      <span class="label">기획 · 디자인 · 개발</span>
+      <span class="label"><span class="num">03</span> Members</span>
+    </div>
+    <ol class="team-list">
+      <li class="member">
+        <i class="member-line" aria-hidden="true"></i>
+        <span class="member-no num">01</span>
+        <span class="member-name"><span class="member-name-in">Bruce</span></span>
+        <span class="member-role">백엔드 개발</span>
+        <span class="member-face"><span class="av" data-sw-avatar="bruce" data-sw-stroke="8"><img src="assets/team/bruce.svg" alt="Bruce 아바타"></span></span>
+      </li>
+      <li class="member">
+        <i class="member-line" aria-hidden="true"></i>
+        <span class="member-no num">02</span>
+        <span class="member-name"><span class="member-name-in">Jenny</span></span>
+        <span class="member-role">기획 · 디자인</span>
+        <span class="member-face"><span class="av" data-sw-avatar="jenny" data-sw-stroke="8"><img src="assets/team/jenny.svg" alt="Jenny 아바타"></span></span>
+      </li>
+      <li class="member">
+        <i class="member-line" aria-hidden="true"></i>
+        <span class="member-no num">03</span>
+        <span class="member-name"><span class="member-name-in">Neo</span></span>
+        <span class="member-role">백엔드 · 프론트엔드</span>
+        <span class="member-face"><span class="av" data-sw-avatar="neo" data-sw-stroke="8"><img src="assets/team/neo.svg" alt="Neo 아바타"></span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="sec-head">
+      <span class="label"><span class="num">04</span> — Contact</span>
+      <span class="label">문의</span>
+      <span class="label">WISHKET PARTNER · TEAM</span>
+      <span class="label num">2026</span>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-in">
+        <div class="marquee-set"><span><b>STUDIWORK</b> — 기획·디자인·개발 —</span><span><b>STUDIWORK</b> — 기획·디자인·개발 —</span><span><b>STUDIWORK</b> — 기획·디자인·개발 —</span><span><b>STUDIWORK</b> — 기획·디자인·개발 —</span></div>
+      </div>
+    </div>
+    <a class="cta-link" href="mailto:studiworks.design@gmail.com?subject=%5BSTUDIWORK%5D%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98" aria-label="프로젝트 문의하기, studiworks.design@gmail.com으로 메일 보내기">
+      <span class="cta fit"><span class="fit-in" id="ctaText">프로젝트 문의하기</span></span>
+      <span class="cta-row">
+        <span class="cta-sub"><span class="label">Start a project</span><span class="cta-mail">studiworks.design@gmail.com</span></span>
+        <span class="cta-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+      </span>
+    </a>
+    <footer class="foot">
+      <span class="label">STUDIWORK</span>
+      <a class="foot-mail" href="mailto:studiworks.design@gmail.com">studiworks.design@gmail.com</a>
+      <span class="label">WISHKET PARTNER · TEAM</span>
+      <a class="label" href="#top">Top ↑</a>
+    </footer>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="assets/team/avatars.js"></script>
+<script src="assets/detail.js"></script>
+<script src="assets/hero/hero-b.js"></script>
+<script src="assets/intro/intro-b.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const releaseIntro = () => root.classList.remove('is-intro');
+
+  // 소개 구간 문구. A가 채워진 뒤 B로 바뀐다. 줄바꿈은 \n, 포인트 색은 *구간*.
+  const COPY = {
+    a: '급조된 프리랜서 팀이 아닙니다.\n실무에서 이미 손발 맞춘 멤버들이',
+    b: '보여주기식 결과물이 아닌,\n지속적으로 *운영할 수 있는 프로덕트*를 만듭니다.'
+  };
+
+  const Avatar = window.SWAvatar || null;
+  const Detail = window.SWDetail || null;
+
+  const fitEls = $$('.fit');
+  const fitAll = () => {
+    fitEls.forEach((el) => {
+      const inner = el.firstElementChild;
+      if (!inner) return;
+      el.style.fontSize = '100px';
+      const w = inner.offsetWidth;
+      const box = el.clientWidth;
+      el.style.fontSize = w > 0 && box > 0 ? (100 * box / w * 0.995).toFixed(2) + 'px' : '';
+    });
+  };
+
+  const splitChars = (el) => {
+    const frag = document.createDocumentFragment();
+    const chars = [];
+    let label = '';
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType !== 3) {
+        label += ' ';
+        frag.appendChild(node);
+        return;
+      }
+      label += node.textContent;
+      Array.from(node.textContent).forEach((ch) => {
+        if (/\s/.test(ch)) {
+          frag.appendChild(document.createTextNode(' '));
+          return;
+        }
+        const s = document.createElement('span');
+        s.className = 'c';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = ch;
+        frag.appendChild(s);
+        chars.push(s);
+      });
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    el.setAttribute('aria-label', label.replace(/\s+/g, ' ').trim());
+    return chars;
+  };
+
+  // 문구를 단어(.w)와 글자(.c)로 쪼개 넣는다. 단어 안에서는 줄이 바뀌지 않는다.
+  const renderPhrase = (el, text) => {
+    const chars = [];
+    const keys = [];
+    let width = 0;
+    el.textContent = '';
+    text.split('\n').forEach((line, li) => {
+      if (li) el.appendChild(document.createElement('br'));
+      // 강조 구간이 공백을 넘을 수 있어, 글자마다 강조 여부를 붙인 뒤 공백으로 단어를 나눈다.
+      const words = [[]];
+      line.split(/(\*[^*]+\*)/).forEach((seg) => {
+        if (!seg) return;
+        const key = seg.charAt(0) === '*';
+        Array.from(key ? seg.slice(1, -1) : seg).forEach((ch) => {
+          if (ch === ' ') words.push([]);
+          else words[words.length - 1].push({ ch, key });
+        });
+      });
+      let lineWidth = 0;
+      words.forEach((word, wi) => {
+        if (wi) {
+          el.appendChild(document.createTextNode(' '));
+          lineWidth += 0.3;
+        }
+        if (!word.length) return;
+        const w = document.createElement('span');
+        w.className = 'w';
+        let em = null;
+        word.forEach(({ ch, key }) => {
+          const s = document.createElement('span');
+          s.className = 'c';
+          s.setAttribute('aria-hidden', 'true');
+          s.textContent = ch;
+          if (key) {
+            if (!em) {
+              em = document.createElement('em');
+              w.appendChild(em);
+            }
+            em.appendChild(s);
+            keys.push(s);
+          } else {
+            em = null;
+            w.appendChild(s);
+          }
+          chars.push(s);
+          lineWidth += /[\x20-\x7e]/.test(ch) ? 0.58 : 0.96;
+        });
+        el.appendChild(w);
+      });
+      width = Math.max(width, lineWidth);
+    });
+    return { chars, keys, width };
+  };
+
+  const aboutLine = $('#aboutLine');
+  let phrase = null;
+  const renderCopy = () => {
+    const a = renderPhrase($('#aboutA'), COPY.a);
+    const b = renderPhrase($('#aboutB'), COPY.b);
+    aboutLine.style.setProperty('--chars', Math.max(a.width, b.width, 8).toFixed(2));
+    aboutLine.setAttribute('aria-label', (COPY.a + ' ' + COPY.b).replace(/\*/g, '').replace(/\s+/g, ' '));
+    phrase = { a, b };
+  };
+  renderCopy();
+
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(fitAll, () => {});
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitAll);
+  }
+
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    releaseIntro();
+    return;
+  }
+
+  try {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (Avatar) Avatar.mountAll();
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const introEl = $('#intro');
+    const playIntro = !reduce && !!introEl && root.classList.contains('is-intro');
+
+    let lenis = null;
+    if (!reduce && typeof Lenis !== 'undefined') {
+      lenis = new Lenis();
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    if (playIntro) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      if (lenis) lenis.stop();
+    } else {
+      releaseIntro();
+    }
+
+    // 히어로 캐릭터: 시안 B 타이틀 빼꼼 (assets/hero/hero-b.js 가 window.SWHeroVariants.b 에 등록)
+    const heroId = root.getAttribute('data-hero');
+    const HeroVariant = (window.SWHeroVariants || {})[heroId] || null;
+    let heroApi = null;
+    if (HeroVariant) {
+      try {
+        heroApi = HeroVariant.mount({
+          hero: $('.hero'),
+          title: $('.hero-title'),
+          chars: $$('.hero-title .ch'),
+          members: [
+            { id: 'bruce', name: 'Bruce', no: '01', color: '#a98bff' },
+            { id: 'jenny', name: 'Jenny', no: '02', color: '#ff8a65' },
+            { id: 'neo', name: 'Neo', no: '03', color: '#5cd2ff' }
+          ],
+          Avatar, gsap, ScrollTrigger, lenis, reduce,
+          intro: playIntro
+        }) || null;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    if (heroApi && heroApi.enter && !playIntro) heroApi.enter();
+
+    $$('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const target = id.length > 1 ? $(id) : null;
+        if (!target) {
+          e.preventDefault();
+          return;
+        }
+        if (lenis) {
+          e.preventDefault();
+          lenis.scrollTo(target);
+        }
+      });
+    });
+
+    const work = $('#work');
+    const track = $('#track');
+    const cards = $$('.card', track);
+    const reel = $('#hudReel');
+    const hudBar = $('#hudBar');
+    const hudTitle = $('#hudTitle');
+    const hudSub = $('#hudSub');
+    const ctaChars = splitChars($('#ctaText'));
+    const marqueeIn = $('.marquee-in');
+    marqueeIn.appendChild(marqueeIn.firstElementChild.cloneNode(true));
+    fitAll();
+
+    // 카드 이미지를 누르면 프로젝트 상세 보기를 연다.
+    if (Detail) {
+      // .card-note는 낮은 화면에서 display:none이라 innerText 대신 텍스트 노드로 줄을 읽는다.
+      const lines = (el) => (el ? Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).filter(Boolean) : []);
+      const metaOf = (card) => {
+        const labels = $$('.card-top .label', card);
+        return {
+          title: $('.card-title', card).textContent.trim(),
+          sub: $('.card-sub', card).textContent.trim(),
+          platform: labels.length ? labels[labels.length - 1].textContent.trim() : '',
+          period: $('.card-period', card).textContent.trim(),
+          note: lines($('.card-note', card)),
+          color: card.style.getPropertyValue('--c').trim()
+        };
+      };
+      // 상세 보기 안에서 다른 프로젝트로 넘어가도 닫을 때 그 카드 자리로 돌아가게 한다.
+      const resolve = (j) => (cards[j] ? { from: $('.card-media', cards[j]), meta: metaOf(cards[j]) } : null);
+      cards.forEach((card, i) => {
+        const media = $('.card-media', card);
+        const view = document.createElement('span');
+        view.className = 'card-view';
+        view.setAttribute('aria-hidden', 'true');
+        view.textContent = '자세히 보기 ↗';
+        media.appendChild(view);
+        media.setAttribute('role', 'button');
+        media.setAttribute('tabindex', '0');
+        media.setAttribute('aria-label', metaOf(card).title + ' 자세히 보기');
+        const open = () => Detail.open(i, { from: media, meta: metaOf(card), lenis, resolve, opener: media });
+        media.addEventListener('click', open);
+        media.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          open();
+        });
+      });
+    }
+
+    const hero = () => {
+      gsap.timeline({
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
+      })
+        .fromTo('.hero-title',
+          { y: 0, opacity: 1, filter: 'blur(0px)' },
+          { y: () => window.innerHeight * 0.36, opacity: 0.1, filter: 'blur(18px)', ease: 'none', duration: 1 }, 0)
+        .fromTo('.hero-bottom', { opacity: 1, y: 0 }, { opacity: 0, y: -24, ease: 'none', duration: 0.2 }, 0);
+    };
+
+    // 문구 A를 글자 단위로 채운 뒤 위로 흘려보내고, 문구 B가 아래에서 올라와 강조 단어에 포인트 색이 든다.
+    const about = () => {
+      const { a, b } = phrase;
+      aboutLine.classList.add('is-anim');
+      gsap.timeline({
+        scrollTrigger: { trigger: '.about', start: 'top top', end: '+=240%', pin: true, scrub: true }
+      })
+        .fromTo(a.chars, { color: '#2e2e2e' }, { color: '#f2f2f2', duration: 0.3, stagger: 0.05, ease: 'none' })
+        .to(a.chars, { yPercent: -70, autoAlpha: 0, duration: 0.35, stagger: 0.012, ease: 'power2.in' }, '+=0.4')
+        .fromTo(b.chars,
+          { yPercent: 70, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 0.4, stagger: 0.025, ease: 'power2.out', immediateRender: true }, '<0.25')
+        .fromTo(b.keys, { color: '#f2f2f2' }, { color: '#d7ff3f', duration: 0.25, stagger: 0.04, ease: 'none' }, '+=0.1')
+        .from('.caps-rule', { scaleX: 0, transformOrigin: '0 50%', duration: 0.6, ease: 'none' }, '+=0.2')
+        .from('.caps > .label, .cap', { y: 28, autoAlpha: 0, duration: 0.45, stagger: 0.14, ease: 'power1.out' }, '<0.1');
+      return () => aboutLine.classList.remove('is-anim');
+    };
+
+    const gallery = () => {
+      work.classList.add('is-h');
+      const medias = cards.map((c) => $('.card-media', c));
+      const titles = cards.map((c) => $('.card-title', c).textContent);
+      const subs = cards.map((c) => $('.card-sub', c).textContent);
+      const setX = medias.map((m) => gsap.quickSetter(m, 'x', 'px'));
+      const setBar = gsap.quickSetter(hudBar, 'scaleX');
+      let vw = 0;
+      let dist = 0;
+      let box = [];
+      let lo = 0;
+      let hi = 0;
+      let active = -1;
+
+      const measure = () => {
+        vw = root.clientWidth;
+        dist = Math.max(0, track.offsetWidth - vw);
+        box = cards.map((c) => {
+          const center = c.offsetLeft + c.offsetWidth / 2;
+          return { center, half: c.offsetWidth / 2, focus: gsap.utils.clamp(center - dist, center, vw / 2) };
+        });
+        lo = box[0].center;
+        hi = box[box.length - 1].center;
+        return dist;
+      };
+
+      const activate = (i) => {
+        if (i === active) return;
+        if (active > -1) cards[active].classList.remove('is-active');
+        cards[i].classList.add('is-active');
+        active = i;
+        hudTitle.textContent = titles[i];
+        hudSub.textContent = subs[i];
+        gsap.to(reel, { yPercent: -100 * i / cards.length, duration: 0.5, ease: 'power3.out', overwrite: true });
+      };
+
+      const render = (p) => {
+        const amp = Math.min(48, vw * 0.03);
+        const sweep = lo + p * (hi - lo);
+        let idx = 0;
+        let best = Infinity;
+        box.forEach((b, i) => {
+          const d = Math.abs(b.center - sweep);
+          if (d < best) {
+            best = d;
+            idx = i;
+          }
+          const rel = gsap.utils.clamp(-1, 1, (b.center - p * dist - b.focus) / (vw / 2 + b.half));
+          setX[i](-rel * amp);
+        });
+        setBar(p);
+        activate(idx);
+      };
+
+      measure();
+      const slide = gsap.to(track, {
+        x: () => -dist,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: work,
+          start: 'top top',
+          end: () => '+=' + measure(),
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => render(self.progress),
+          onUpdate: (self) => render(self.progress)
+        }
+      });
+      render(slide.scrollTrigger ? slide.scrollTrigger.progress : 0);
+
+      return () => {
+        work.classList.remove('is-h');
+        cards.forEach((c) => c.classList.remove('is-active'));
+        gsap.killTweensOf(reel);
+        gsap.set([reel, hudBar].concat(medias), { clearProps: 'transform' });
+      };
+    };
+
+    const list = () => {
+      cards.forEach((card) => {
+        gsap.from(Array.from(card.children), {
+          y: 40,
+          autoAlpha: 0,
+          stagger: 0.08,
+          ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 62%', scrub: true }
+        });
+      });
+    };
+
+    const team = () => {
+      const drawn = [];
+      $$('.member').forEach((row) => {
+        const svg = Avatar ? $('svg.sw-avatar', row) : null;
+        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 40%', scrub: true } })
+          .from($('.member-line', row), { scaleX: 0, transformOrigin: '0 50%', duration: 1, ease: 'none' }, 0)
+          .from($('.member-name-in', row), { yPercent: 112, duration: 0.7, ease: 'power2.out' }, 0.05)
+          .from($('.member-face', row), { scale: 0.6, autoAlpha: 0, duration: 0.3, ease: 'power2.out' }, 0.05)
+          .from($('.member-role', row), { autoAlpha: 0, y: 12, duration: 0.3, ease: 'power2.out' }, 0.25)
+          .from($('.member-no', row), { autoAlpha: 0, duration: 0.3, ease: 'none' }, 0.3);
+        if (svg) {
+          tl.add(Avatar.draw(svg, { duration: 0.8, fillDuration: 0.15 }), 0.3);
+          drawn.push(svg);
+        }
+      });
+      return () => drawn.forEach((svg) => Avatar.show(svg));
+    };
+
+    const contact = () => {
+      const mq = gsap.to(marqueeIn, { xPercent: -50, duration: 36, ease: 'none', repeat: -1 });
+      const st = ScrollTrigger.create({
+        trigger: '.contact',
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) => (self.isActive ? mq.play() : mq.pause()),
+        onUpdate: (self) => {
+          mq.timeScale(1 + Math.min(5, Math.abs(self.getVelocity()) / 400));
+          gsap.to(mq, { timeScale: 1, duration: 0.8, ease: 'power2.out', overwrite: true });
+        }
+      });
+      if (!st.isActive) mq.pause();
+
+      gsap.from(ctaChars, {
+        yPercent: 115,
+        duration: 0.6,
+        stagger: 0.05,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.contact', start: 'top 72%', end: 'top 8%', scrub: true }
+      });
+
+      return () => gsap.killTweensOf(mq);
+    };
+
+    // 스크롤 연출 전체. 넓은 화면은 가로 갤러리, 좁은 화면은 세로 목록이다.
+    const setupMotion = () => {
+      const mm = gsap.matchMedia();
+      mm.add({
+        wide: '(min-width: 769px)',
+        narrow: '(max-width: 768px)',
+        motion: '(prefers-reduced-motion: no-preference)'
+      }, (ctx) => {
+        if (!ctx.conditions.motion) return undefined;
+        hero();
+        const undoAbout = about();
+        const undoWork = ctx.conditions.wide ? gallery() : list();
+        const undoTeam = team();
+        const undoContact = contact();
+        return () => {
+          undoAbout();
+          if (undoWork) undoWork();
+          undoTeam();
+          undoContact();
+        };
+      });
+    };
+    setupMotion();
+
+    const loaded = new Promise((resolve) => {
+      if (document.readyState === 'complete') resolve();
+      else window.addEventListener('load', resolve, { once: true });
+    });
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+    Promise.all([loaded, fontsReady]).then(() => {
+      fitAll();
+      ScrollTrigger.refresh();
+    });
+
+    // 인트로는 assets/intro/intro-b.js(window.SWIntroVariants.b, 키워드 컷)가 #intro 안을 채워 재생한다.
+    // 메인은 히어로 등장 도우미와 마무리(done)만 넘긴다.
+    const runIntro = () => {
+      window.__introStarted = true;
+      const introId = root.getAttribute('data-intro');
+      const Variant = (window.SWIntroVariants || {})[introId] || null;
+      const heroChars = $$('.hero-title .ch');
+      const heroIn = $$('[data-hero-in]');
+      const w0 = root.clientWidth;
+      let finished = false;
+      let entered = false;
+      let revealTl = null;
+      let variantTl = null;
+
+      // 인트로 화면을 걷고 스크롤을 푼다. 여러 번 불려도 한 번만 동작한다.
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(guard);
+        releaseIntro();
+        introEl.textContent = '';
+        introEl.removeAttribute('style');
+        if (lenis) lenis.start();
+        if (root.clientWidth !== w0) {
+          fitAll();
+          ScrollTrigger.refresh();
+        }
+      };
+
+      // 히어로 캐릭터(시안 B 빼꼼) 등장 타임라인. 한 번만 만든다.
+      const heroEnter = () => {
+        if (entered) return null;
+        entered = true;
+        return heroApi && heroApi.enter ? heroApi.enter() : null;
+      };
+
+      // 기본 히어로 등장: 글자가 아래에서 올라오고, 주변 요소가 뒤따르고, 캐릭터가 나온다.
+      const heroReveal = () => {
+        if (revealTl) return revealTl;
+        revealTl = gsap.timeline();
+        revealTl.fromTo(heroChars, { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.05, ease: 'expo.out' }, 0)
+          .fromTo(heroIn, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out', clearProps: 'all' }, 0.35);
+        const enter = heroEnter();
+        if (enter) revealTl.add(enter, 0.15);
+        return revealTl;
+      };
+
+      // 시안이 멈추거나 오류가 나도 페이지가 잠긴 채 남지 않게 한다.
+      const fallback = () => {
+        if (variantTl && variantTl.kill) variantTl.kill();
+        heroReveal().progress(1);
+        done();
+      };
+      const guard = setTimeout(fallback, 9000);
+
+      if (!Variant) {
+        fallback();
+        return;
+      }
+      try {
+        variantTl = Variant.play({
+          root, el: introEl, hero: $('.hero'), title: $('.hero-title'), heroChars, heroIn,
+          gsap, fitAll, lenis, heroReveal, heroEnter, done
+        }) || null;
+      } catch (err) {
+        console.error(err);
+        fallback();
+      }
+    };
+
+    if (playIntro) runIntro();
+
+    // 포인터(터치 드래그)를 따라 아바타가 쳐다본다.
+    if (Avatar && typeof Avatar.track === 'function' && !reduce) Avatar.track();
+
+
+  } catch (err) {
+    releaseIntro();
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
