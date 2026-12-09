@@ -16,72 +16,72 @@
 
   // @data:start — scripts/build_detail_images.py가 이 구간을 다시 쓴다
   const DATA = [
-    { no: "01", slug: "pindirect", items: [
-      {"file": "01-pindirect-01", "kind": "cover", "caption": "핀다이렉트 리뉴얼 · 셀프 개통"},
-      {"file": "01-pindirect-02", "kind": "summary", "caption": "핀다이렉트 리뉴얼 · 셀프 개통"},
-      {"file": "01-pindirect-03", "kind": "detail0", "caption": "핀다이렉트 셀프 개통"},
-      {"file": "01-pindirect-04", "kind": "detail1", "caption": "핀다이렉트 주요 화면"}
+    { no: "01", slug: "mvno", items: [
+      {"file": "01-mvno-01", "kind": "cover", "caption": "MVNO 통신 서비스 리뉴얼"},
+      {"file": "01-mvno-02", "kind": "summary", "caption": "MVNO 통신 서비스 리뉴얼"},
+      {"file": "01-mvno-03", "kind": "detail0", "caption": "MVNO 셀프 개통"},
+      {"file": "01-mvno-04", "kind": "detail1", "caption": "MVNO 주요 화면"}
     ] },
-    { no: "02", slug: "kiwiplay", items: [
-      {"file": "02-kiwiplay-01", "kind": "cover", "caption": "키위플레이+ 보호자 앱"},
-      {"file": "02-kiwiplay-02", "kind": "summary", "caption": "키위플레이+ 보호자 앱"},
-      {"file": "02-kiwiplay-03", "kind": "detail0", "caption": "키위플레이+ 하단 탭 개편"},
-      {"file": "02-kiwiplay-04", "kind": "detail1", "caption": "키위플레이+ 주요 화면"}
+    { no: "02", slug: "kids-app", items: [
+      {"file": "02-kids-app-01", "kind": "cover", "caption": "키즈앱 서비스 보호자 앱"},
+      {"file": "02-kids-app-02", "kind": "summary", "caption": "키즈앱 서비스 보호자 앱"},
+      {"file": "02-kids-app-03", "kind": "detail0", "caption": "키즈앱 하단 탭 개편"},
+      {"file": "02-kids-app-04", "kind": "detail1", "caption": "키즈앱 주요 화면"}
     ] },
-    { no: "03", slug: "kt-senior", items: [
-      {"file": "03-kt-senior-01", "kind": "cover", "caption": "KT 맘편안폰3 시니어 앱"},
-      {"file": "03-kt-senior-02", "kind": "summary", "caption": "KT 맘편안폰3 시니어 앱"},
-      {"file": "03-kt-senior-03", "kind": "detail1", "caption": "KT 맘편안폰3 시니어 홈"},
-      {"file": "03-kt-senior-04", "kind": "detail2", "caption": "KT 맘편안폰3 보호자 연결"}
+    { no: "03", slug: "senior-app", items: [
+      {"file": "03-senior-app-01", "kind": "cover", "caption": "시니어폰 케어 앱"},
+      {"file": "03-senior-app-02", "kind": "summary", "caption": "시니어폰 케어 앱"},
+      {"file": "03-senior-app-03", "kind": "detail1", "caption": "시니어폰 시니어 홈"},
+      {"file": "03-senior-app-04", "kind": "detail2", "caption": "시니어폰 보호자 연결"}
     ] },
-    { no: "04", slug: "kiinrap", items: [
-      {"file": "04-kiinrap-01", "kind": "cover", "caption": "KIINRAP 랩 배틀 SNS"},
-      {"file": "04-kiinrap-02", "kind": "summary", "caption": "KIINRAP 랩 배틀 SNS"},
-      {"file": "04-kiinrap-03", "kind": "detail1", "caption": "KIINRAP 배틀 흐름"},
-      {"file": "04-kiinrap-04", "kind": "detail2", "caption": "KIINRAP 녹음 랭킹"}
+    { no: "04", slug: "rap-battle", items: [
+      {"file": "04-rap-battle-01", "kind": "cover", "caption": "랩 배틀 SNS 앱"},
+      {"file": "04-rap-battle-02", "kind": "summary", "caption": "랩 배틀 SNS 앱"},
+      {"file": "04-rap-battle-03", "kind": "detail1", "caption": "랩 배틀 흐름"},
+      {"file": "04-rap-battle-04", "kind": "detail2", "caption": "랩 배틀 녹음 랭킹"}
     ] },
-    { no: "05", slug: "kiwi-dashboard", items: [
-      {"file": "05-kiwi-dashboard-01", "kind": "cover", "caption": "키위 대시보드"},
-      {"file": "05-kiwi-dashboard-02", "kind": "summary", "caption": "키위 대시보드"},
-      {"file": "05-kiwi-dashboard-03", "kind": "detail1", "caption": "대시보드 실시간 지표"},
-      {"file": "05-kiwi-dashboard-04", "kind": "detail2", "caption": "대시보드 품질 매출"}
+    { no: "05", slug: "dashboard", items: [
+      {"file": "05-dashboard-01", "kind": "cover", "caption": "서비스 관제 대시보드"},
+      {"file": "05-dashboard-02", "kind": "summary", "caption": "서비스 관제 대시보드"},
+      {"file": "05-dashboard-03", "kind": "detail1", "caption": "대시보드 실시간 지표"},
+      {"file": "05-dashboard-04", "kind": "detail2", "caption": "대시보드 품질 매출"}
     ] },
-    { no: "06", slug: "little-friends", items: [
-      {"file": "06-little-friends-01", "kind": "cover", "caption": "리틀프렌즈 안심알리미"},
-      {"file": "06-little-friends-02", "kind": "summary", "caption": "리틀프렌즈 안심알리미"},
-      {"file": "06-little-friends-03", "kind": "detail1", "caption": "리틀프렌즈 알림톡 흐름"},
-      {"file": "06-little-friends-04", "kind": "detail2", "caption": "리틀프렌즈 보호자 앱"}
+    { no: "06", slug: "school-alert", items: [
+      {"file": "06-school-alert-01", "kind": "cover", "caption": "키즈 등하교 알림 서비스"},
+      {"file": "06-school-alert-02", "kind": "summary", "caption": "키즈 등하교 알림 서비스"},
+      {"file": "06-school-alert-03", "kind": "detail1", "caption": "등하교 알림톡 흐름"},
+      {"file": "06-school-alert-04", "kind": "detail2", "caption": "등하교 알림 보호자 앱"}
     ] },
-    { no: "07", slug: "moji", items: [
-      {"file": "07-moji-01", "kind": "cover", "caption": "모지 MOJI 브랜딩"},
-      {"file": "07-moji-02", "kind": "detail1", "caption": "모지 로고"},
-      {"file": "07-moji-03", "kind": "detail2", "caption": "모지 그래픽 · 앱 아이콘"}
+    { no: "07", slug: "telecom-brand", items: [
+      {"file": "07-telecom-brand-01", "kind": "cover", "caption": "통신 플랫폼 브랜딩"},
+      {"file": "07-telecom-brand-02", "kind": "detail1", "caption": "통신 플랫폼 로고"},
+      {"file": "07-telecom-brand-03", "kind": "detail2", "caption": "통신 플랫폼 그래픽 · 앱 아이콘"}
     ] },
-    { no: "08", slug: "hubl", items: [
-      {"file": "08-hubl-01", "kind": "cover", "caption": "허블 HUBL 리브랜딩"},
-      {"file": "08-hubl-02", "kind": "detail1", "caption": "허블 제안서 TYPE A"},
-      {"file": "08-hubl-03", "kind": "detail2", "caption": "허블 제안서 TYPE B"}
+    { no: "08", slug: "phone-rebrand", items: [
+      {"file": "08-phone-rebrand-01", "kind": "cover", "caption": "휴대폰 플랫폼 리브랜딩"},
+      {"file": "08-phone-rebrand-02", "kind": "detail1", "caption": "휴대폰 플랫폼 제안서 TYPE A"},
+      {"file": "08-phone-rebrand-03", "kind": "detail2", "caption": "휴대폰 플랫폼 제안서 TYPE B"}
     ] },
-    { no: "09", slug: "avocado", items: [
-      {"file": "09-avocado-01", "kind": "cover", "caption": "아보카도 단어장 앱"},
-      {"file": "09-avocado-02", "kind": "detail1", "caption": "아보카도 브랜드 · 시스템"},
-      {"file": "09-avocado-03", "kind": "detail2", "caption": "아보카도 시작 흐름"},
-      {"file": "09-avocado-04", "kind": "detail3", "caption": "아보카도 학습 화면"}
+    { no: "09", slug: "vocab-app", items: [
+      {"file": "09-vocab-app-01", "kind": "cover", "caption": "단어장 앱"},
+      {"file": "09-vocab-app-02", "kind": "detail1", "caption": "단어장 앱 브랜드 · 시스템"},
+      {"file": "09-vocab-app-03", "kind": "detail2", "caption": "단어장 앱 시작 흐름"},
+      {"file": "09-vocab-app-04", "kind": "detail3", "caption": "단어장 앱 학습 화면"}
     ] }
   ];
   // @data:end
 
   // index.html 카드에서 옮긴 기본 메타. open()에 meta를 넘기면 그 값이 우선한다.
   const FALLBACK = [
-    { title: '핀다이렉트', sub: '서비스 리뉴얼 런칭', platform: 'Web', period: '2022.02 – 2022.08', note: ['STAGEFIVE a kakao company', '디자인 80% · UX/UI · 디자인 시스템 · 개발'], color: '#151515' },
-    { title: '키위플레이+', sub: '앱 사용성 개선', platform: 'Android · iOS', period: '2021.08 – 2022.02', note: ['STAGEFIVE a kakao company', '디자인 90% · UX/UI · 프로토타이핑'], color: '#6d99ff' },
-    { title: 'KT 맘편안폰3', sub: '시니어앱 사용성 개선', platform: 'Android', period: '2024.03 – 2024.08', note: ['Freelancer', '서비스 기획 90% · UI 디자인 100%'], color: '#925ef0' },
-    { title: 'KIINRAP', sub: '랩 배틀 SNS', platform: 'Android · iOS', period: '2020.09 – 2020.11', note: ['IDID / Hi-Lite Records', 'UX/UI 디자인 90%'], color: '#210f08' },
-    { title: '키위 대시보드', sub: '서비스 관제 웹', platform: 'Web', period: '2019.01 – 2019.05', note: ['KIWIPLUS a kakao company', '대시보드 UX/UI 100%'], color: '#4c3f20' },
-    { title: '리틀프렌즈', sub: '안심알리미', platform: 'Android · iOS · Web', period: '2020.03 – 2020.06', note: ['KIWIPLUS a kakao company', '웹·앱 UX/UI 디자인 100%'], color: '#35dcd2' },
-    { title: '모지 MOJI', sub: '통신 플랫폼 브랜딩', platform: 'Brand · App Icon', period: '2026', note: ['리브랜딩 제안', '브랜드 진단 · 네이밍 · 비주얼 아이덴티티'], color: '#2a2a2a' },
-    { title: '허블 HUBL', sub: '통신 플랫폼 리브랜딩', platform: 'Brand · App Icon', period: '2026', note: ['리브랜딩 제안', '브랜드 진단 · 네이밍 · 비주얼 아이덴티티'], color: '#003eff' },
-    { title: '아보카도', sub: '단어장 앱 브랜딩·UI', platform: 'iOS · Android', period: '2026', note: ['브랜딩 · 앱 UI/UX', 'UX 리서치 · 브랜딩 · UI 디자인 · 디자인 시스템'], color: '#151515' }
+    { title: 'MVNO 통신', sub: '서비스 리뉴얼 런칭', platform: 'Web', period: '2022.02 – 2022.08', note: ['인하우스', '디자인 80% · UX/UI · 디자인 시스템 · 개발'], color: '#151515' },
+    { title: '키즈앱', sub: '사용성 개선', platform: 'Android · iOS', period: '2021.08 – 2022.02', note: ['인하우스', '디자인 90% · UX/UI · 프로토타이핑'], color: '#6d99ff' },
+    { title: '시니어앱', sub: '사용성 개선', platform: 'Android', period: '2024.03 – 2024.08', note: ['외주 · 프리랜서', '서비스 기획 90% · UI 디자인 100%'], color: '#925ef0' },
+    { title: '랩 배틀', sub: 'SNS 앱 론칭', platform: 'Android · iOS', period: '2020.09 – 2020.11', note: ['외주', 'UX/UI 디자인 90%'], color: '#210f08' },
+    { title: '서비스 관제 웹', sub: '대시보드', platform: 'Web', period: '2019.01 – 2019.05', note: ['인하우스', '대시보드 UX/UI 100%'], color: '#4c3f20' },
+    { title: '등하교 알림', sub: '웹·앱 서비스 런칭', platform: 'Android · iOS · Web', period: '2020.03 – 2020.06', note: ['인하우스', '웹·앱 UX/UI 디자인 100%'], color: '#35dcd2' },
+    { title: '통신 플랫폼', sub: '네이밍·브랜딩', platform: 'Brand · App Icon', period: '2026', note: ['리브랜딩 제안', '브랜드 진단 · 네이밍 · 비주얼 아이덴티티'], color: '#2a2a2a' },
+    { title: '휴대폰 플랫폼', sub: '리브랜딩', platform: 'Brand · App Icon', period: '2026', note: ['리브랜딩 제안', '브랜드 진단 · 네이밍 · 비주얼 아이덴티티'], color: '#003eff' },
+    { title: '단어장 앱', sub: '브랜딩·UI', platform: 'iOS · Android', period: '2026', note: ['브랜딩 · 앱 UI/UX', 'UX 리서치 · 브랜딩 · UI 디자인 · 디자인 시스템'], color: '#151515' }
   ];
 
   const VARIANTS = [
